@@ -197,6 +197,24 @@ python scripts/check_public_tree.py --help
 
 不同 Windows 终端的通配符展开方式可能不同；若 shell 不展开 `*.test.mjs`，可使用项目脚本或按文件列出。测试通过不等于真实模型通过；模型集成验证另见 `docs/iterations.md`、`desktop/release/` 和打包证据。
 
+### 公开源码树自检
+
+`scripts/check_public_tree.py` 是标准库只读辅助门禁。在正常 Git 检出中默认只检查已跟踪文件；对导出的快照目录使用 `--all-files`：
+
+```powershell
+# Git 工作树：仅检查已跟踪文件，忽略未跟踪的本地日志等
+python scripts/check_public_tree.py --root .
+
+# 非 Git 导出目录：遍历所有普通文件（.git 元数据不扫描）
+python scripts/check_public_tree.py --root . --all-files
+
+# 机器可读输出；阈值与人工复核后的单文件豁免
+python scripts/check_public_tree.py --root . --all-files --json
+python scripts/check_public_tree.py --root . --all-files --max-bytes 1048576 --allow tests/fixtures/reviewed-sample.txt
+```
+
+它检查敏感文件名、常见缓存/日志/数据库/打包生成物、超过默认 1 MiB 的文件和若干常见凭据形态。发现项只给规则、相对路径、行号与说明，**不回显匹配到的文本**。退出码 `0` 表示未发现待复核项，`1` 表示有发现，`2` 表示无法枚举或参数错误。它是辅助卫生检查，可能误报，也不能证明绝无凭据、隐私、版权或数据授权问题；不能替代专业秘密扫描、Git 历史审查与人工许可核对。真实凭据一旦出现过，应先撤销/轮换，再清理历史与缓存。
+
 ## 迭代与验证记录
 
 本项目从需求讨论、MVP、真实引擎替换、前端简化到独立桌面与安装器，历时多日。历史开发工作主要在本地会话和文档中完成，早期没有可恢复的原生 Git 提交。**公开仓库于 2026-12-26 建立首个 v0.3.0 源码快照提交，随后继续真实文档/工程迭代；不把新提交倒签成 12 月的历史提交。** 具体真实提交哈希、时间、改动、验证结果和剩余边界记录在 [docs/iterations.md](docs/iterations.md)，该文件同时保留先前产品迭代记录。
