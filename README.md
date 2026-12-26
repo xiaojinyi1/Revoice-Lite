@@ -42,6 +42,25 @@
 
 </details>
 
+### 已下载后离线核对
+
+仓库附带的只读工具 `scripts/verify_release.py` 可用 Python 3.10+ 标准库核对**已经下载到本地**的文件；它不联网、不下载、不改写文件，只输出检查状态与 SHA-256。先在 Release 下载 `SHA256SUMS.txt`，再把它放进下载目录：
+
+```powershell
+# 示例：只下载了在线安装器，只点名校验它
+python scripts/verify_release.py --dir "$env:USERPROFILE\Downloads\Revoice-Lite" `
+  --file Revoice-Lite-0.3.0-x64-Online.exe
+
+# 五个清单文件都已下载时，可校验全部（本机需要已安装 Python）
+python scripts/verify_release.py --dir "$env:USERPROFILE\Downloads\Revoice-Lite"
+
+# 机器可读结果；适合自动化留档
+python scripts/verify_release.py --dir "$env:USERPROFILE\Downloads\Revoice-Lite" `
+  --file Revoice-Lite-0.3.0-x64-Online.exe --json
+```
+
+退出码 `0` 表示所选文件全部一致，`1` 表示至少一个不一致、缺失或不可读，`2` 表示清单/参数错误。清单中的相对路径会被拒绝，只读取下载目录里的普通文件名。默认校验全部条目，因此只下载部分文件时必须用 `--file` 逐个选择，未选中的未下载文件不算失败；`--manifest` 可指定另一份可信清单。摘要清单不会列出自己的摘要，请通过可信的 Release 元数据或其他渠道比对 `SHA256SUMS.txt`；本次交付时公开文件的摘要为 `bf86d28af1f25a73be59d92524971be70ad8bd336c2ad14123ba54c8e1f80f7e`。
+
 ### 系统要求与首次使用
 
 - **已验证环境：** Windows 10/11 x64；Windows 11 25H2 x64、NVIDIA RTX 5050 Laptop GPU 8 GB、CUDA、Python 3.13、Node.js 与 FFmpeg 的开发/打包环境。独立安装器输出到当前 Windows 用户目录，不要求管理员权限。
