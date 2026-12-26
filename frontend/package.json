@@ -1,0 +1,11 @@
+{
+  "name": "revoice-lite-frontend",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "description": "Zero-dependency ES module frontend for Revoice Lite",
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.mjs"
+  }
+}

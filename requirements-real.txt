@@ -1,0 +1,20 @@
+# Local real-engine extras for Revoice Lite (on top of requirements.txt).
+# Validated on Windows, Python 3.13.9, NVIDIA RTX 5050 Laptop GPU (8 GB).
+# Create the runtime with --system-site-packages so the CUDA-enabled PyTorch,
+# torchaudio and the base requirements are reused from the base Python install.
+# Install: python -m pip install -r requirements-real.txt
+
+# Speech recognition: faster-whisper small, CUDA float16
+faster-whisper==1.2.1
+ctranslate2==4.9.4
+# IMPORTANT: faster-whisper 1.2.1 calls av.open(metadata_errors="ignore").
+# That argument is rejected by PyAV 19.x; PyAV 16.1.0 is verified working.
+av==16.1.0
+
+# Voice-cloning speech synthesis: Qwen3-TTS 12Hz 0.6B Base, CUDA bfloat16
+qwen-tts==0.1.1
+transformers==4.57.3
+accelerate==1.12.0
+soundfile==0.14.0
+librosa==1.1.0
+onnxruntime==1.32.0
